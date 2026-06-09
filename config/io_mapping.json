@@ -1,0 +1,206 @@
+{
+  "_comment": "I/O 映射配置：仿真变量 ↔ PLC 地址",
+  "_note": "每个信号包含 name(显示名), type(类型), sim_var(仿真变量), plc_addr(PLC地址)",
+  
+  "digital_inputs": {
+    "DI_silo_low_level_S01": {"sim_var": "silo_S01.level_low", "plc_addr": "I0.0", "desc": "原料A仓低料位"},
+    "DI_silo_low_level_S02": {"sim_var": "silo_S02.level_low", "plc_addr": "I0.1", "desc": "原料B仓低料位"},
+    "DI_silo_low_level_S03": {"sim_var": "silo_S03.level_low", "plc_addr": "I0.2", "desc": "原料C仓低料位"},
+    "DI_silo_low_level_S04": {"sim_var": "silo_S04.level_low", "plc_addr": "I0.3", "desc": "原料D仓低料位"},
+    "DI_silo_low_level_S05": {"sim_var": "silo_S05.level_low", "plc_addr": "I0.4", "desc": "原料E仓低料位"},
+    "DI_silo_low_level_S06": {"sim_var": "silo_S06.level_low", "plc_addr": "I0.5", "desc": "原料F仓低料位"},
+    
+    "DI_silo_high_level_S01": {"sim_var": "silo_S01.level_high", "plc_addr": "I0.6", "desc": "原料A仓高料位"},
+    "DI_silo_high_level_S02": {"sim_var": "silo_S02.level_high", "plc_addr": "I0.7", "desc": "原料B仓高料位"},
+    "DI_silo_high_level_S03": {"sim_var": "silo_S03.level_high", "plc_addr": "I1.0", "desc": "原料C仓高料位"},
+    "DI_silo_high_level_S04": {"sim_var": "silo_S04.level_high", "plc_addr": "I1.1", "desc": "原料D仓高料位"},
+    "DI_silo_high_level_S05": {"sim_var": "silo_S05.level_high", "plc_addr": "I1.2", "desc": "原料E仓高料位"},
+    "DI_silo_high_level_S06": {"sim_var": "silo_S06.level_high", "plc_addr": "I1.3", "desc": "原料F仓高料位"},
+
+    "DI_conveyor_running_C01": {"sim_var": "conveyor_C01.running", "plc_addr": "I1.4", "desc": "A输送运行反馈"},
+    "DI_conveyor_running_C02": {"sim_var": "conveyor_C02.running", "plc_addr": "I1.5", "desc": "B输送运行反馈"},
+    "DI_conveyor_running_C03": {"sim_var": "conveyor_C03.running", "plc_addr": "I1.6", "desc": "C输送运行反馈"},
+    "DI_conveyor_running_C04": {"sim_var": "conveyor_C04.running", "plc_addr": "I1.7", "desc": "D输送运行反馈"},
+    "DI_conveyor_running_C05": {"sim_var": "conveyor_C05.running", "plc_addr": "I2.0", "desc": "E输送运行反馈"},
+    "DI_conveyor_running_C06": {"sim_var": "conveyor_C06.running", "plc_addr": "I2.1", "desc": "F输送运行反馈"},
+
+    "DI_scale_stable_W01": {"sim_var": "scale_W01.stable", "plc_addr": "I2.2", "desc": "秤1稳定"},
+    "DI_scale_stable_W02": {"sim_var": "scale_W02.stable", "plc_addr": "I2.3", "desc": "秤2稳定"},
+    "DI_scale_stable_W03": {"sim_var": "scale_W03.stable", "plc_addr": "I2.4", "desc": "秤3稳定"},
+    "DI_scale_stable_W04": {"sim_var": "scale_W04.stable", "plc_addr": "I2.5", "desc": "秤4稳定"},
+    "DI_scale_stable_W05": {"sim_var": "scale_W05.stable", "plc_addr": "I2.6", "desc": "秤5稳定"},
+    "DI_scale_stable_W06": {"sim_var": "scale_W06.stable", "plc_addr": "I2.7", "desc": "秤6稳定"},
+
+    "DI_gate_open_G01": {"sim_var": "gate_G01.open_fb", "plc_addr": "I3.0", "desc": "进料阀1开反馈"},
+    "DI_gate_open_G02": {"sim_var": "gate_G02.open_fb", "plc_addr": "I3.1", "desc": "进料阀2开反馈"},
+    "DI_gate_open_G03": {"sim_var": "gate_G03.open_fb", "plc_addr": "I3.2", "desc": "进料阀3开反馈"},
+    "DI_gate_open_G04": {"sim_var": "gate_G04.open_fb", "plc_addr": "I3.3", "desc": "进料阀4开反馈"},
+    "DI_gate_open_G05": {"sim_var": "gate_G05.open_fb", "plc_addr": "I3.4", "desc": "进料阀5开反馈"},
+    "DI_gate_open_G06": {"sim_var": "gate_G06.open_fb", "plc_addr": "I3.5", "desc": "进料阀6开反馈"},
+
+    "DI_gate_closed_G01": {"sim_var": "gate_G01.closed_fb", "plc_addr": "I3.6", "desc": "进料阀1关反馈"},
+    "DI_gate_closed_G02": {"sim_var": "gate_G02.closed_fb", "plc_addr": "I3.7", "desc": "进料阀2关反馈"},
+    "DI_gate_closed_G03": {"sim_var": "gate_G03.closed_fb", "plc_addr": "I4.0", "desc": "进料阀3关反馈"},
+    "DI_gate_closed_G04": {"sim_var": "gate_G04.closed_fb", "plc_addr": "I4.1", "desc": "进料阀4关反馈"},
+    "DI_gate_closed_G05": {"sim_var": "gate_G05.closed_fb", "plc_addr": "I4.2", "desc": "进料阀5关反馈"},
+    "DI_gate_closed_G06": {"sim_var": "gate_G06.closed_fb", "plc_addr": "I4.3", "desc": "进料阀6关反馈"},
+
+    "DI_reactor_temp_high_R01": {"sim_var": "reactor_R01.temp_high_alarm", "plc_addr": "I4.4", "desc": "反应釜1温度高报警"},
+    "DI_reactor_temp_high_R02": {"sim_var": "reactor_R02.temp_high_alarm", "plc_addr": "I4.5", "desc": "反应釜2温度高报警"},
+    "DI_reactor_temp_high_R03": {"sim_var": "reactor_R03.temp_high_alarm", "plc_addr": "I4.6", "desc": "反应釜3温度高报警"},
+    "DI_reactor_pressure_high_R01": {"sim_var": "reactor_R01.pressure_high_alarm", "plc_addr": "I4.7", "desc": "反应釜1压力高报警"},
+    "DI_reactor_pressure_high_R02": {"sim_var": "reactor_R02.pressure_high_alarm", "plc_addr": "I5.0", "desc": "反应釜2压力高报警"},
+    "DI_reactor_pressure_high_R03": {"sim_var": "reactor_R03.pressure_high_alarm", "plc_addr": "I5.1", "desc": "反应釜3压力高报警"},
+
+    "DI_reactor_agitator_running_R01": {"sim_var": "reactor_R01.agitator_running", "plc_addr": "I5.2", "desc": "反应釜1搅拌运行"},
+    "DI_reactor_agitator_running_R02": {"sim_var": "reactor_R02.agitator_running", "plc_addr": "I5.3", "desc": "反应釜2搅拌运行"},
+    "DI_reactor_agitator_running_R03": {"sim_var": "reactor_R03.agitator_running", "plc_addr": "I5.4", "desc": "反应釜3搅拌运行"},
+
+    "DI_tank_level_high_T01": {"sim_var": "tank_T01.level_high", "plc_addr": "I5.5", "desc": "成品罐1高液位"},
+    "DI_tank_level_high_T02": {"sim_var": "tank_T02.level_high", "plc_addr": "I5.6", "desc": "成品罐2高液位"},
+    "DI_tank_level_high_T03": {"sim_var": "tank_T03.level_high", "plc_addr": "I5.7", "desc": "成品罐3高液位"},
+    "DI_tank_level_low_T01": {"sim_var": "tank_T01.level_low", "plc_addr": "I6.0", "desc": "成品罐1低液位"},
+    "DI_tank_level_low_T02": {"sim_var": "tank_T02.level_low", "plc_addr": "I6.1", "desc": "成品罐2低液位"},
+    "DI_tank_level_low_T03": {"sim_var": "tank_T03.level_low", "plc_addr": "I6.2", "desc": "成品罐3低液位"},
+
+    "DI_pump_running_P01": {"sim_var": "pump_P01.running", "plc_addr": "I6.3", "desc": "泵1运行反馈"},
+    "DI_pump_running_P02": {"sim_var": "pump_P02.running", "plc_addr": "I6.4", "desc": "泵2运行反馈"},
+    "DI_pump_running_P03": {"sim_var": "pump_P03.running", "plc_addr": "I6.5", "desc": "泵3运行反馈"},
+
+    "DI_filling_conveyor_running": {"sim_var": "filling_conveyor.running", "plc_addr": "I6.6", "desc": "灌装输送运行"},
+    "DI_bottle_present_fill": {"sim_var": "filling_station.bottle_present", "plc_addr": "I6.7", "desc": "灌装位有瓶"},
+    "DI_bottle_present_label": {"sim_var": "labeling_station.bottle_present", "plc_addr": "I7.0", "desc": "贴标位有瓶"},
+    "DI_label_applied": {"sim_var": "labeling_station.label_applied", "plc_addr": "I7.1", "desc": "标签已贴"},
+    "DI_inspection_pass": {"sim_var": "inspection_station.pass", "plc_addr": "I7.2", "desc": "检测合格"},
+    "DI_box_present_pallet": {"sim_var": "palletizing_station.box_present", "plc_addr": "I7.3", "desc": "码垛位有箱"},
+    "DI_robot_ready": {"sim_var": "robot.ready", "plc_addr": "I7.4", "desc": "机器人就绪"},
+    "DI_robot_busy": {"sim_var": "robot.busy", "plc_addr": "I7.5", "desc": "机器人忙碌"},
+    "DI_robot_fault": {"sim_var": "robot.fault", "plc_addr": "I7.6", "desc": "机器人故障"},
+    "DI_pallet_full": {"sim_var": "palletizing_station.pallet_full", "plc_addr": "I7.7", "desc": "托盘满"},
+
+    "DI_estop_zone1": {"sim_var": "safety.estop_zone1", "plc_addr": "I10.0", "desc": "安全区1急停"},
+    "DI_estop_zone2": {"sim_var": "safety.estop_zone2", "plc_addr": "I10.1", "desc": "安全区2急停"},
+    "DI_estop_zone3": {"sim_var": "safety.estop_zone3", "plc_addr": "I10.2", "desc": "安全区3急停"},
+    "DI_safety_door1_closed": {"sim_var": "safety.door1_closed", "plc_addr": "I10.3", "desc": "安全门1关闭"},
+    "DI_safety_door2_closed": {"sim_var": "safety.door2_closed", "plc_addr": "I10.4", "desc": "安全门2关闭"},
+    "DI_safety_door3_closed": {"sim_var": "safety.door3_closed", "plc_addr": "I10.5", "desc": "安全门3关闭"}
+  },
+
+  "digital_outputs": {
+    "DO_conveyor_start_C01": {"sim_var": "conveyor_C01.start_cmd", "plc_addr": "Q0.0", "desc": "A输送启动"},
+    "DO_conveyor_start_C02": {"sim_var": "conveyor_C02.start_cmd", "plc_addr": "Q0.1", "desc": "B输送启动"},
+    "DO_conveyor_start_C03": {"sim_var": "conveyor_C03.start_cmd", "plc_addr": "Q0.2", "desc": "C输送启动"},
+    "DO_conveyor_start_C04": {"sim_var": "conveyor_C04.start_cmd", "plc_addr": "Q0.3", "desc": "D输送启动"},
+    "DO_conveyor_start_C05": {"sim_var": "conveyor_C05.start_cmd", "plc_addr": "Q0.4", "desc": "E输送启动"},
+    "DO_conveyor_start_C06": {"sim_var": "conveyor_C06.start_cmd", "plc_addr": "Q0.5", "desc": "F输送启动"},
+
+    "DO_gate_open_G01": {"sim_var": "gate_G01.open_cmd", "plc_addr": "Q0.6", "desc": "进料阀1开命令"},
+    "DO_gate_open_G02": {"sim_var": "gate_G02.open_cmd", "plc_addr": "Q0.7", "desc": "进料阀2开命令"},
+    "DO_gate_open_G03": {"sim_var": "gate_G03.open_cmd", "plc_addr": "Q1.0", "desc": "进料阀3开命令"},
+    "DO_gate_open_G04": {"sim_var": "gate_G04.open_cmd", "plc_addr": "Q1.1", "desc": "进料阀4开命令"},
+    "DO_gate_open_G05": {"sim_var": "gate_G05.open_cmd", "plc_addr": "Q1.2", "desc": "进料阀5开命令"},
+    "DO_gate_open_G06": {"sim_var": "gate_G06.open_cmd", "plc_addr": "Q1.3", "desc": "进料阀6开命令"},
+
+    "DO_gate_close_G01": {"sim_var": "gate_G01.close_cmd", "plc_addr": "Q1.4", "desc": "进料阀1关命令"},
+    "DO_gate_close_G02": {"sim_var": "gate_G02.close_cmd", "plc_addr": "Q1.5", "desc": "进料阀2关命令"},
+    "DO_gate_close_G03": {"sim_var": "gate_G03.close_cmd", "plc_addr": "Q1.6", "desc": "进料阀3关命令"},
+    "DO_gate_close_G04": {"sim_var": "gate_G04.close_cmd", "plc_addr": "Q1.7", "desc": "进料阀4关命令"},
+    "DO_gate_close_G05": {"sim_var": "gate_G05.close_cmd", "plc_addr": "Q2.0", "desc": "进料阀5关命令"},
+    "DO_gate_close_G06": {"sim_var": "gate_G06.close_cmd", "plc_addr": "Q2.1", "desc": "进料阀6关命令"},
+
+    "DO_reactor_heater_on_R01": {"sim_var": "reactor_R01.heater_cmd", "plc_addr": "Q2.2", "desc": "反应釜1加热"},
+    "DO_reactor_heater_on_R02": {"sim_var": "reactor_R02.heater_cmd", "plc_addr": "Q2.3", "desc": "反应釜2加热"},
+    "DO_reactor_heater_on_R03": {"sim_var": "reactor_R03.heater_cmd", "plc_addr": "Q2.4", "desc": "反应釜3加热"},
+    "DO_reactor_cooler_on_R01": {"sim_var": "reactor_R01.cooler_cmd", "plc_addr": "Q2.5", "desc": "反应釜1冷却"},
+    "DO_reactor_cooler_on_R02": {"sim_var": "reactor_R02.cooler_cmd", "plc_addr": "Q2.6", "desc": "反应釜2冷却"},
+    "DO_reactor_cooler_on_R03": {"sim_var": "reactor_R03.cooler_cmd", "plc_addr": "Q2.7", "desc": "反应釜3冷却"},
+
+    "DO_reactor_agitator_start_R01": {"sim_var": "reactor_R01.agitator_cmd", "plc_addr": "Q3.0", "desc": "反应釜1搅拌启动"},
+    "DO_reactor_agitator_start_R02": {"sim_var": "reactor_R02.agitator_cmd", "plc_addr": "Q3.1", "desc": "反应釜2搅拌启动"},
+    "DO_reactor_agitator_start_R03": {"sim_var": "reactor_R03.agitator_cmd", "plc_addr": "Q3.2", "desc": "反应釜3搅拌启动"},
+
+    "DO_pump_start_P01": {"sim_var": "pump_P01.start_cmd", "plc_addr": "Q3.3", "desc": "泵1启动"},
+    "DO_pump_start_P02": {"sim_var": "pump_P02.start_cmd", "plc_addr": "Q3.4", "desc": "泵2启动"},
+    "DO_pump_start_P03": {"sim_var": "pump_P03.start_cmd", "plc_addr": "Q3.5", "desc": "泵3启动"},
+
+    "DO_filling_conveyor_start": {"sim_var": "filling_conveyor.start_cmd", "plc_addr": "Q3.6", "desc": "灌装输送启动"},
+    "DO_filling_head_open": {"sim_var": "filling_station.head_open_cmd", "plc_addr": "Q3.7", "desc": "灌装头开"},
+    "DO_labeler_start": {"sim_var": "labeling_station.start_cmd", "plc_addr": "Q4.0", "desc": "贴标机启动"},
+    "DO_reject_activate": {"sim_var": "inspection_station.reject_cmd", "plc_addr": "Q4.1", "desc": "剔除动作"},
+    "DO_robot_start_cycle": {"sim_var": "robot.start_cycle_cmd", "plc_addr": "Q4.2", "desc": "机器人启动"},
+    "DO_pallet_conveyor_start": {"sim_var": "palletizing_station.conveyor_start_cmd", "plc_addr": "Q4.3", "desc": "码垛输送启动"}
+  },
+
+  "analog_inputs": {
+    "AI_silo_level_S01": {"sim_var": "silo_S01.level_pct", "plc_addr": "IW64", "scale": "0-100%", "raw_range": "0-27648", "desc": "原料A仓料位"},
+    "AI_silo_level_S02": {"sim_var": "silo_S02.level_pct", "plc_addr": "IW66", "scale": "0-100%", "raw_range": "0-27648", "desc": "原料B仓料位"},
+    "AI_silo_level_S03": {"sim_var": "silo_S03.level_pct", "plc_addr": "IW68", "scale": "0-100%", "raw_range": "0-27648", "desc": "原料C仓料位"},
+    "AI_silo_level_S04": {"sim_var": "silo_S04.level_pct", "plc_addr": "IW70", "scale": "0-100%", "raw_range": "0-27648", "desc": "原料D仓料位"},
+    "AI_silo_level_S05": {"sim_var": "silo_S05.level_pct", "plc_addr": "IW72", "scale": "0-100%", "raw_range": "0-27648", "desc": "原料E仓料位"},
+    "AI_silo_level_S06": {"sim_var": "silo_S06.level_pct", "plc_addr": "IW74", "scale": "0-100%", "raw_range": "0-27648", "desc": "原料F仓料位"},
+
+    "AI_scale_weight_W01": {"sim_var": "scale_W01.weight_kg", "plc_addr": "IW76", "scale": "0-50kg", "raw_range": "0-27648", "desc": "秤1重量"},
+    "AI_scale_weight_W02": {"sim_var": "scale_W02.weight_kg", "plc_addr": "IW78", "scale": "0-50kg", "raw_range": "0-27648", "desc": "秤2重量"},
+    "AI_scale_weight_W03": {"sim_var": "scale_W03.weight_kg", "plc_addr": "IW80", "scale": "0-30kg", "raw_range": "0-27648", "desc": "秤3重量"},
+    "AI_scale_weight_W04": {"sim_var": "scale_W04.weight_kg", "plc_addr": "IW82", "scale": "0-30kg", "raw_range": "0-27648", "desc": "秤4重量"},
+    "AI_scale_weight_W05": {"sim_var": "scale_W05.weight_kg", "plc_addr": "IW84", "scale": "0-10kg", "raw_range": "0-27648", "desc": "秤5重量"},
+    "AI_scale_weight_W06": {"sim_var": "scale_W06.weight_kg", "plc_addr": "IW86", "scale": "0-10kg", "raw_range": "0-27648", "desc": "秤6重量"},
+
+    "AI_reactor_temp_R01": {"sim_var": "reactor_R01.temp_c", "plc_addr": "IW88", "scale": "0-200°C", "raw_range": "0-27648", "desc": "反应釜1温度"},
+    "AI_reactor_temp_R02": {"sim_var": "reactor_R02.temp_c", "plc_addr": "IW90", "scale": "0-200°C", "raw_range": "0-27648", "desc": "反应釜2温度"},
+    "AI_reactor_temp_R03": {"sim_var": "reactor_R03.temp_c", "plc_addr": "IW92", "scale": "0-200°C", "raw_range": "0-27648", "desc": "反应釜3温度"},
+    "AI_reactor_pressure_R01": {"sim_var": "reactor_R01.pressure_bar", "plc_addr": "IW94", "scale": "0-6bar", "raw_range": "0-27648", "desc": "反应釜1压力"},
+    "AI_reactor_pressure_R02": {"sim_var": "reactor_R02.pressure_bar", "plc_addr": "IW96", "scale": "0-6bar", "raw_range": "0-27648", "desc": "反应釜2压力"},
+    "AI_reactor_pressure_R03": {"sim_var": "reactor_R03.pressure_bar", "plc_addr": "IW98", "scale": "0-6bar", "raw_range": "0-27648", "desc": "反应釜3压力"},
+    "AI_reactor_level_R01": {"sim_var": "reactor_R01.level_pct", "plc_addr": "IW100", "scale": "0-100%", "raw_range": "0-27648", "desc": "反应釜1液位"},
+    "AI_reactor_level_R02": {"sim_var": "reactor_R02.level_pct", "plc_addr": "IW102", "scale": "0-100%", "raw_range": "0-27648", "desc": "反应釜2液位"},
+    "AI_reactor_level_R03": {"sim_var": "reactor_R03.level_pct", "plc_addr": "IW104", "scale": "0-100%", "raw_range": "0-27648", "desc": "反应釜3液位"},
+
+    "AI_tank_level_T01": {"sim_var": "tank_T01.level_pct", "plc_addr": "IW106", "scale": "0-100%", "raw_range": "0-27648", "desc": "成品罐1液位"},
+    "AI_tank_level_T02": {"sim_var": "tank_T02.level_pct", "plc_addr": "IW108", "scale": "0-100%", "raw_range": "0-27648", "desc": "成品罐2液位"},
+    "AI_tank_level_T03": {"sim_var": "tank_T03.level_pct", "plc_addr": "IW110", "scale": "0-100%", "raw_range": "0-27648", "desc": "成品罐3液位"},
+
+    "AI_flow_meter_FM01": {"sim_var": "flow_meter_FM01.flow_l_min", "plc_addr": "IW112", "scale": "0-100L/min", "raw_range": "0-27648", "desc": "灌装流量"},
+    "AI_filling_weight": {"sim_var": "filling_station.current_weight_g", "plc_addr": "IW114", "scale": "0-5000g", "raw_range": "0-27648", "desc": "灌装当前重量"},
+    "AI_conveyor_encoder": {"sim_var": "filling_conveyor.encoder_pulse", "plc_addr": "IW116", "scale": "脉冲", "raw_range": "0-27648", "desc": "输送编码器"},
+    "AI_bottle_count": {"sim_var": "filling_station.bottle_count", "plc_addr": "IW118", "scale": "个", "raw_range": "0-27648", "desc": "瓶子计数"},
+    "AI_pallet_box_count": {"sim_var": "palletizing_station.box_count", "plc_addr": "IW120", "scale": "个", "raw_range": "0-27648", "desc": "码垛箱数"}
+  },
+
+  "analog_outputs": {
+    "AO_conveyor_speed_C01": {"sim_var": "conveyor_C01.speed_setpoint", "plc_addr": "QW64", "scale": "0-100%", "raw_range": "0-27648", "desc": "A输送速度设定"},
+    "AO_conveyor_speed_C02": {"sim_var": "conveyor_C02.speed_setpoint", "plc_addr": "QW66", "scale": "0-100%", "raw_range": "0-27648", "desc": "B输送速度设定"},
+    "AO_conveyor_speed_C03": {"sim_var": "conveyor_C03.speed_setpoint", "plc_addr": "QW68", "scale": "0-100%", "raw_range": "0-27648", "desc": "C输送速度设定"},
+    "AO_conveyor_speed_C04": {"sim_var": "conveyor_C04.speed_setpoint", "plc_addr": "QW70", "scale": "0-100%", "raw_range": "0-27648", "desc": "D输送速度设定"},
+    "AO_conveyor_speed_C05": {"sim_var": "conveyor_C05.speed_setpoint", "plc_addr": "QW72", "scale": "0-100%", "raw_range": "0-27648", "desc": "E输送速度设定"},
+    "AO_conveyor_speed_C06": {"sim_var": "conveyor_C06.speed_setpoint", "plc_addr": "QW74", "scale": "0-100%", "raw_range": "0-27648", "desc": "F输送速度设定"},
+
+    "AO_reactor_temp_sp_R01": {"sim_var": "reactor_R01.temp_sp", "plc_addr": "QW76", "scale": "0-200°C", "raw_range": "0-27648", "desc": "反应釜1温度设定"},
+    "AO_reactor_temp_sp_R02": {"sim_var": "reactor_R02.temp_sp", "plc_addr": "QW78", "scale": "0-200°C", "raw_range": "0-27648", "desc": "反应釜2温度设定"},
+    "AO_reactor_temp_sp_R03": {"sim_var": "reactor_R03.temp_sp", "plc_addr": "QW80", "scale": "0-200°C", "raw_range": "0-27648", "desc": "反应釜3温度设定"},
+    "AO_reactor_pressure_sp_R01": {"sim_var": "reactor_R01.pressure_sp", "plc_addr": "QW82", "scale": "0-6bar", "raw_range": "0-27648", "desc": "反应釜1压力设定"},
+    "AO_reactor_pressure_sp_R02": {"sim_var": "reactor_R02.pressure_sp", "plc_addr": "QW84", "scale": "0-6bar", "raw_range": "0-27648", "desc": "反应釜2压力设定"},
+    "AO_reactor_pressure_sp_R03": {"sim_var": "reactor_R03.pressure_sp", "plc_addr": "QW86", "scale": "0-6bar", "raw_range": "0-27648", "desc": "反应釜3压力设定"},
+    "AO_reactor_agitator_sp_R01": {"sim_var": "reactor_R01.agitator_sp_rpm", "plc_addr": "QW88", "scale": "0-300rpm", "raw_range": "0-27648", "desc": "反应釜1搅拌速度"},
+    "AO_reactor_agitator_sp_R02": {"sim_var": "reactor_R02.agitator_sp_rpm", "plc_addr": "QW90", "scale": "0-300rpm", "raw_range": "0-27648", "desc": "反应釜2搅拌速度"},
+    "AO_reactor_agitator_sp_R03": {"sim_var": "reactor_R03.agitator_sp_rpm", "plc_addr": "QW92", "scale": "0-250rpm", "raw_range": "0-27648", "desc": "反应釜3搅拌速度"},
+
+    "AO_pump_speed_P01": {"sim_var": "pump_P01.speed_pct", "plc_addr": "QW94", "scale": "0-100%", "raw_range": "0-27648", "desc": "泵1速度"},
+    "AO_pump_speed_P02": {"sim_var": "pump_P02.speed_pct", "plc_addr": "QW96", "scale": "0-100%", "raw_range": "0-27648", "desc": "泵2速度"},
+    "AO_pump_speed_P03": {"sim_var": "pump_P03.speed_pct", "plc_addr": "QW98", "scale": "0-100%", "raw_range": "0-27648", "desc": "泵3速度"},
+
+    "AO_filling_conveyor_speed": {"sim_var": "filling_conveyor.speed_setpoint", "plc_addr": "QW100", "scale": "0-100%", "raw_range": "0-27648", "desc": "灌装输送速度"},
+    "AO_filling_target_weight": {"sim_var": "filling_station.target_weight_g", "plc_addr": "QW102", "scale": "0-5000g", "raw_range": "0-27648", "desc": "灌装目标重量"}
+  },
+
+  "opcua_node_map": {
+    "ns": 2,
+    "root": "SimData",
+    "groups": {
+      "DigitalInputs": {"node_id": "DI", "vars_from": "digital_inputs"},
+      "DigitalOutputs": {"node_id": "DO", "vars_from": "digital_outputs"},
+      "AnalogInputs": {"node_id": "AI", "vars_from": "analog_inputs"},
+      "AnalogOutputs": {"node_id": "AO", "vars_from": "analog_outputs"}
+    }
+  }
+}

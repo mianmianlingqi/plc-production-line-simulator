@@ -1,0 +1,159 @@
+{
+  "line_name": "多产品批次配料与包装产线",
+  "simulation": {
+    "cycle_time_ms": 10,
+    "log_level": "INFO",
+    "history_size": 3600
+  },
+  "stations": {
+    "raw_material_storage": {
+      "name": "原料仓储",
+      "silos": [
+        {"id": "S01", "name": "原料A仓", "capacity_kg": 5000, "initial_kg": 3000, "material": "原料A"},
+        {"id": "S02", "name": "原料B仓", "capacity_kg": 5000, "initial_kg": 2500, "material": "原料B"},
+        {"id": "S03", "name": "原料C仓", "capacity_kg": 3000, "initial_kg": 1800, "material": "原料C"},
+        {"id": "S04", "name": "原料D仓", "capacity_kg": 3000, "initial_kg": 2000, "material": "原料D"},
+        {"id": "S05", "name": "原料E仓", "capacity_kg": 2000, "initial_kg": 1200, "material": "原料E"},
+        {"id": "S06", "name": "原料F仓", "capacity_kg": 2000, "initial_kg": 1500, "material": "原料F"}
+      ],
+      "conveyors": [
+        {"id": "C01", "name": "A输送", "speed_max_ms": 2.0, "length_m": 10},
+        {"id": "C02", "name": "B输送", "speed_max_ms": 2.0, "length_m": 10},
+        {"id": "C03", "name": "C输送", "speed_max_ms": 1.5, "length_m": 8},
+        {"id": "C04", "name": "D输送", "speed_max_ms": 1.5, "length_m": 8},
+        {"id": "C05", "name": "E输送", "speed_max_ms": 1.0, "length_m": 6},
+        {"id": "C06", "name": "F输送", "speed_max_ms": 1.0, "length_m": 6}
+      ]
+    },
+    "weighing_batching": {
+      "name": "称重配料",
+      "scales": [
+        {"id": "W01", "name": "秤1", "capacity_kg": 50, "resolution_g": 1, "response_time_ms": 100},
+        {"id": "W02", "name": "秤2", "capacity_kg": 50, "resolution_g": 1, "response_time_ms": 100},
+        {"id": "W03", "name": "秤3", "capacity_kg": 30, "resolution_g": 0.5, "response_time_ms": 80},
+        {"id": "W04", "name": "秤4", "capacity_kg": 30, "resolution_g": 0.5, "response_time_ms": 80},
+        {"id": "W05", "name": "秤5", "capacity_kg": 10, "resolution_g": 0.1, "response_time_ms": 50},
+        {"id": "W06", "name": "秤6", "capacity_kg": 10, "resolution_g": 0.1, "response_time_ms": 50}
+      ],
+      "gates": [
+        {"id": "G01", "name": "进料阀1", "type": "dual_speed", "fast_kg_s": 2.0, "slow_kg_s": 0.3},
+        {"id": "G02", "name": "进料阀2", "type": "dual_speed", "fast_kg_s": 2.0, "slow_kg_s": 0.3},
+        {"id": "G03", "name": "进料阀3", "type": "dual_speed", "fast_kg_s": 1.5, "slow_kg_s": 0.2},
+        {"id": "G04", "name": "进料阀4", "type": "dual_speed", "fast_kg_s": 1.5, "slow_kg_s": 0.2},
+        {"id": "G05", "name": "进料阀5", "type": "dual_speed", "fast_kg_s": 0.8, "slow_kg_s": 0.1},
+        {"id": "G06", "name": "进料阀6", "type": "dual_speed", "fast_kg_s": 0.8, "slow_kg_s": 0.1}
+      ]
+    },
+    "mixing_reaction": {
+      "name": "混合反应",
+      "reactors": [
+        {
+          "id": "R01", "name": "反应釜1",
+          "volume_l": 1000, "max_temp_c": 150, "max_pressure_bar": 5,
+          "heater_power_kw": 20, "cooler_power_kw": 15,
+          "agitator_max_rpm": 300,
+          "temp_pid": {"kp": 2.0, "ki": 0.1, "kd": 0.5},
+          "pressure_pid": {"kp": 1.5, "ki": 0.05, "kd": 0.3}
+        },
+        {
+          "id": "R02", "name": "反应釜2",
+          "volume_l": 1000, "max_temp_c": 150, "max_pressure_bar": 5,
+          "heater_power_kw": 20, "cooler_power_kw": 15,
+          "agitator_max_rpm": 300,
+          "temp_pid": {"kp": 2.0, "ki": 0.1, "kd": 0.5},
+          "pressure_pid": {"kp": 1.5, "ki": 0.05, "kd": 0.3}
+        },
+        {
+          "id": "R03", "name": "反应釜3",
+          "volume_l": 800, "max_temp_c": 120, "max_pressure_bar": 4,
+          "heater_power_kw": 15, "cooler_power_kw": 10,
+          "agitator_max_rpm": 250,
+          "temp_pid": {"kp": 1.8, "ki": 0.08, "kd": 0.4},
+          "pressure_pid": {"kp": 1.3, "ki": 0.04, "kd": 0.25}
+        }
+      ]
+    },
+    "product_storage": {
+      "name": "成品暂存",
+      "tanks": [
+        {"id": "T01", "name": "成品罐1", "capacity_l": 2000, "level_alarm_high_pct": 90, "level_alarm_low_pct": 10},
+        {"id": "T02", "name": "成品罐2", "capacity_l": 2000, "level_alarm_high_pct": 90, "level_alarm_low_pct": 10},
+        {"id": "T03", "name": "成品罐3", "capacity_l": 1500, "level_alarm_high_pct": 90, "level_alarm_low_pct": 10}
+      ],
+      "pumps": [
+        {"id": "P01", "name": "输送泵1", "flow_max_l_min": 100, "head_m": 20},
+        {"id": "P02", "name": "输送泵2", "flow_max_l_min": 100, "head_m": 20},
+        {"id": "P03", "name": "输送泵3", "flow_max_l_min": 80, "head_m": 15}
+      ]
+    },
+    "filling_line": {
+      "name": "灌装线",
+      "conveyor": {"id": "FC", "name": "灌装输送", "speed_max_ms": 0.5, "length_m": 12},
+      "filling_heads": 8,
+      "bottle_specs": [
+        {"id": "B500", "name": "500ml瓶", "volume_ml": 500, "fill_tolerance_ml": 2.5},
+        {"id": "B1000", "name": "1L瓶", "volume_ml": 1000, "fill_tolerance_ml": 5},
+        {"id": "B2000", "name": "2L瓶", "volume_ml": 2000, "fill_tolerance_ml": 10}
+      ],
+      "flow_meters": [
+        {"id": "FM01", "name": "流量计1", "range_l_min": 50, "accuracy_pct": 0.5}
+      ]
+    },
+    "labeling_inspection": {
+      "name": "贴标检测",
+      "labeler": {"id": "LB01", "name": "贴标机", "speed_max_pcs_min": 200},
+      "camera": {"id": "CV01", "name": "视觉检测", "inspection_time_ms": 50, "reject_rate_pct": 2},
+      "reject": {"id": "RJ01", "name": "剔除机构", "action_time_ms": 100}
+    },
+    "palletizing": {
+      "name": "码垛入库",
+      "robot": {"id": "RB01", "name": "码垛机器人", "cycle_time_s": 8, "payload_kg": 50},
+      "conveyor_in": {"id": "PC01", "name": "入库输送", "speed_max_ms": 0.3, "length_m": 6},
+      "pallet_positions": 5,
+      "boxes_per_layer": 12,
+      "layers_per_pallet": 5
+    }
+  },
+  "recipes": {
+    "product_A": {
+      "name": "产品A",
+      "ingredients": [
+        {"scale": "W01", "target_kg": 20.0, "tolerance_pct": 0.5},
+        {"scale": "W02", "target_kg": 15.0, "tolerance_pct": 0.5},
+        {"scale": "W03", "target_kg": 8.0, "tolerance_pct": 0.3},
+        {"scale": "W04", "target_kg": 5.0, "tolerance_pct": 0.3},
+        {"scale": "W05", "target_kg": 1.5, "tolerance_pct": 0.2},
+        {"scale": "W06", "target_kg": 0.5, "tolerance_pct": 0.1}
+      ],
+      "reaction": {
+        "reactor": "R01",
+        "stages": [
+          {"name": "升温", "target_temp_c": 80, "duration_min": 15},
+          {"name": "保温", "target_temp_c": 80, "duration_min": 30},
+          {"name": "加压", "target_pressure_bar": 2.0, "duration_min": 10},
+          {"name": "反应", "target_temp_c": 80, "target_pressure_bar": 2.0, "agitator_rpm": 120, "duration_min": 60},
+          {"name": "冷却", "target_temp_c": 40, "duration_min": 20}
+        ]
+      }
+    },
+    "product_B": {
+      "name": "产品B",
+      "ingredients": [
+        {"scale": "W01", "target_kg": 25.0, "tolerance_pct": 0.5},
+        {"scale": "W02", "target_kg": 10.0, "tolerance_pct": 0.5},
+        {"scale": "W03", "target_kg": 10.0, "tolerance_pct": 0.3},
+        {"scale": "W04", "target_kg": 3.0, "tolerance_pct": 0.3},
+        {"scale": "W05", "target_kg": 1.0, "tolerance_pct": 0.2},
+        {"scale": "W06", "target_kg": 1.0, "tolerance_pct": 0.1}
+      ],
+      "reaction": {
+        "reactor": "R02",
+        "stages": [
+          {"name": "升温", "target_temp_c": 60, "duration_min": 10},
+          {"name": "反应", "target_temp_c": 60, "agitator_rpm": 80, "duration_min": 45},
+          {"name": "冷却", "target_temp_c": 30, "duration_min": 15}
+        ]
+      }
+    }
+  }
+}

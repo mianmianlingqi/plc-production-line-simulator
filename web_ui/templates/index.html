@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLC 产线仿真仪表盘</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🏭 PLC 产线仿真系统</h1>
+            <div class="header-controls">
+                <span id="sim-status" class="status-badge">未启动</span>
+                <span id="sim-time">仿真时间: 0.0s</span>
+                <span id="cycle-count">周期: 0</span>
+            </div>
+        </header>
+
+        <!-- 控制栏 -->
+        <div class="control-bar">
+            <button id="btn-start" class="btn btn-success">▶ 启动</button>
+            <button id="btn-stop" class="btn btn-danger">⏹ 停止</button>
+            <button id="btn-pause" class="btn btn-warning">⏸ 暂停</button>
+            <button id="btn-resume" class="btn btn-info">▶ 恢复</button>
+            <button id="btn-reset" class="btn btn-secondary">🔄 重置</button>
+            <div class="separator"></div>
+            <button id="btn-random-fault" class="btn btn-outline">🎲 随机故障</button>
+            <button id="btn-clear-faults" class="btn btn-outline">🧹 清除故障</button>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：工站状态 -->
+            <div class="panel panel-left">
+                <h2>📊 工站状态</h2>
+                
+                <!-- 原料仓储 -->
+                <div class="station-card">
+                    <h3>🏗️ 原料仓储</h3>
+                    <div class="silo-grid" id="silo-grid"></div>
+                </div>
+
+                <!-- 称重配料 -->
+                <div class="station-card">
+                    <h3>⚖️ 称重配料</h3>
+                    <div class="scale-grid" id="scale-grid"></div>
+                </div>
+
+                <!-- 混合反应 -->
+                <div class="station-card">
+                    <h3>🧪 混合反应</h3>
+                    <div class="reactor-grid" id="reactor-grid"></div>
+                </div>
+
+                <!-- 成品暂存 -->
+                <div class="station-card">
+                    <h3>🛢️ 成品暂存</h3>
+                    <div class="tank-grid" id="tank-grid"></div>
+                </div>
+
+                <!-- 灌装线 -->
+                <div class="station-card">
+                    <h3>🍶 灌装线</h3>
+                    <div class="filling-info" id="filling-info"></div>
+                </div>
+
+                <!-- 码垛入库 -->
+                <div class="station-card">
+                    <h3>📦 码垛入库</h3>
+                    <div class="pallet-info" id="pallet-info"></div>
+                </div>
+            </div>
+
+            <!-- 右侧：故障和日志 -->
+            <div class="panel panel-right">
+                <!-- 故障管理 -->
+                <div class="station-card">
+                    <h3>⚠️ 故障管理</h3>
+                    <div id="fault-list" class="fault-list"></div>
+                    <div class="fault-inject">
+                        <h4>注入故障</h4>
+                        <select id="fault-template">
+                            <option value="">选择故障模板...</option>
+                            <option value="scale_drift">秤漂移</option>
+                            <option value="scale_stuck">秤卡死</option>
+                            <option value="temp_noise">温度噪声</option>
+                            <option value="temp_offset">温度偏移</option>
+                            <option value="valve_stuck_open">阀门卡开</option>
+                            <option value="valve_stuck_closed">阀门卡关</option>
+                            <option value="sensor_open">传感器断路</option>
+                            <option value="sensor_short">传感器短路</option>
+                            <option value="tank_leak">罐泄漏</option>
+                            <option value="pipe_blockage">管道堵塞</option>
+                        </select>
+                        <input type="text" id="fault-target" placeholder="目标变量 (如: scale_W01.weight_kg)">
+                        <input type="range" id="fault-severity" min="0" max="100" value="50">
+                        <span id="severity-value">50%</span>
+                        <button id="btn-inject-fault" class="btn btn-danger btn-sm">注入</button>
+                    </div>
+                </div>
+
+                <!-- 通信状态 -->
+                <div class="station-card">
+                    <h3>🔌 通信状态</h3>
+                    <div id="comm-status" class="comm-status"></div>
+                </div>
+
+                <!-- 实时日志 -->
+                <div class="station-card">
+                    <h3>📝 实时日志</h3>
+                    <div id="log-list" class="log-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
